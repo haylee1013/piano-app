@@ -25,11 +25,30 @@
             .key:active {
                 background: lightgrey;
             }
+            .staff {
+                display: block;
+                margin: 20px auto;
+            }
+            .staff line {
+                stroke: black;
+                stroke-width: 2;
+            }
         </style>
     </head>
     <body>
         <h1>Note Trainer App</h1>
         <p>Which note is this? </p>
+        <svg class="staff" width="300" height="180">
+            <line x1="10" y1="40" x2="290" y2="40" />
+            <line x1="10" y1="60" x2="290" y2="60" />
+            <line x1="10" y1="80" x2="290" y2="80" />
+            <line x1="10" y1="100" x2="290" y2="100" />
+            <line x1="10" y1="120" x2="290" y2="120" />
+            <text x="20" y="120" font-size="120">𝄞</text>
+            <ellipse cx="160" cy="140" rx="11" ry="8" />
+            <line x1="140" y1="140" x2="180" y2="140"/>
+        </svg>
+        
         <div class="keyboard">
             <div class="key">C</div>
             <div class="key">D</div>

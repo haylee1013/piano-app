@@ -45,18 +45,46 @@
             <line x1="10" y1="100" x2="290" y2="100" />
             <line x1="10" y1="120" x2="290" y2="120" />
             <text x="20" y="120" font-size="120">𝄞</text>
-            <ellipse cx="160" cy="140" rx="11" ry="8" />
-            <line x1="140" y1="140" x2="180" y2="140"/>
+            <ellipse cx="160" cy="100" rx="11" ry="8" />
+            <!-- <line x1="140" y1="140" x2="180" y2="140"/> -->
         </svg>
-        
+        <p id="feedback">Tap the key that matches the note!</p>
         <div class="keyboard">
-            <div class="key">C</div>
-            <div class="key">D</div>
-            <div class="key">E</div>
-            <div class="key">F</div>
-            <div class="key">G</div>    
-            <div class="key">A</div>
-            <div class="key">B</div>
+            <div class="key" data-note="C">C</div>
+            <div class="key" data-note="D">D</div>
+            <div class="key" data-note="E">E</div>
+            <div class="key" data-note="F">F</div>
+            <div class="key" data-note="G">G</div>
+            <div class="key" data-note="A">A</div>
+            <div class="key" data-note="B">B</div>
         </div>
+    
+        <script>
+            let answer ="G";
+
+            const keys = document.querySelectorAll(".key");
+            const feedback = document.getElementById("feedback");
+
+            keys.forEach(function (key) {
+                key.addEventListener("click", function (){
+                    keys.forEach(function (k) {
+                        k.style.background = "white";
+                    })
+                    const picked = key.dataset.note;
+
+                    if (picked === answer) {
+                        feedback.textContent = "Correct!";
+                        feedback.style.color = "green";
+                        key.style.background ="lightgreen";
+                    }else {
+                        feedback.textContent = "Not quite, you picked " + picked;
+                        feedback.style.color = "red";
+                        key.style.background = "lightcoral";
+                    }
+                    
+                    console.log("You clicked:", picked);
+                });
+            });
+        </script>
     </body>
 </html>

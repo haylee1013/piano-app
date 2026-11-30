@@ -45,10 +45,11 @@
             <line x1="10" y1="100" x2="290" y2="100" />
             <line x1="10" y1="120" x2="290" y2="120" />
             <text x="20" y="120" font-size="120">𝄞</text>
-            <ellipse cx="160" cy="100" rx="11" ry="8" />
-            <!-- <line x1="140" y1="140" x2="180" y2="140"/> -->
+            <ellipse id="note" cx="160" cy="100" rx="11" ry="8" />
+            <line id="ledger" x1="140" y1="140" x2="180" y2="140"/>
         </svg>
         <p id="feedback">Tap the key that matches the note!</p>
+        <p id="score">Score: 0 / 0</p>
         <div class="keyboard">
             <div class="key" data-note="C">C</div>
             <div class="key" data-note="D">D</div>
@@ -60,7 +61,55 @@
         </div>
     
         <script>
-            let answer ="G";
+            const notes = [
+                { name: "C", y: 140 },
+                { name: "D", y: 130 },
+                { name: "E", y: 120 },
+                { name: "F", y: 110 },
+                { name: "G", y: 100 },
+                { name: "A", y: 90 },
+                { name: "B", y: 80 },
+                { name: "C", y: 70 },
+                { name: "D", y: 60 },
+                { name: "E", y: 50 },
+                { name: "F", y: 40 },
+            ];
+
+            let lastIndex = -1; 
+            let answer = "";
+            let score = 0;
+            let total = 0;
+
+            const noteShape = document.getElementById("note");
+            const ledger = document.getElementById("ledger");
+            const scoreText = document.getElementById("score");
+
+            function newNote() {
+
+               
+                keys.forEach(function (k) {
+                    k.style.background = "white";
+                });
+
+                feedback.textContent = "Tap the key that matches the note!";
+                feedback.style.color = "black";
+
+                let i = Math.floor(Math.random() * notes.length);
+                while (i === lastIndex) {
+                    i = Math.floor(Math.random() * notes.length);
+                }
+                const pickedNote = notes[i];
+                lastIndex = i;
+
+                answer = pickedNote.name;
+                noteShape.setAttribute("cy", pickedNote.y);
+
+                if (pickedNote.y === 140) {
+                    ledger.style.display = "";
+                } else {
+                    ledger.style.display = "none";
+                }
+            }
 
             const keys = document.querySelectorAll(".key");
             const feedback = document.getElementById("feedback");
@@ -69,22 +118,33 @@
                 key.addEventListener("click", function (){
                     keys.forEach(function (k) {
                         k.style.background = "white";
-                    })
+                    });
                     const picked = key.dataset.note;
+                    total++;
+                   
 
                     if (picked === answer) {
                         feedback.textContent = "Correct!";
                         feedback.style.color = "green";
                         key.style.background ="lightgreen";
+                        score++;
+                        setTimeout(newNote, 800);
                     }else {
                         feedback.textContent = "Not quite, you picked " + picked;
                         feedback.style.color = "red";
                         key.style.background = "lightcoral";
                     }
-                    
+
+                     const percent = Math.round(score / 
+                        total * 100);
+
+                    scoreText.textContent = "Score: " + score + " / " + total + " (" + percent + "%)";
                     console.log("You clicked:", picked);
                 });
             });
+
+            newNote();
+
         </script>
     </body>
 </html>
